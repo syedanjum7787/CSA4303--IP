@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS demo</title>
+<style>
+  body { font-family: Arial, sans-serif; color: navy; background: white; margin: 20px; }
+  .box { border: 1px solid gray; padding: 10px; margin-bottom: 15px; }
+
+  /* Case 1: inheritance - p has no color, so it takes navy from body */
+
+  /* Case 2: specificity - id beats class, class beats element */
+  p { color: black; }
+  .note { color: green; }
+  #special { color: red; }
+
+  /* Case 3: source order - same selector, the last rule wins */
+  h3 { color: orange; }
+  h3 { color: purple; }
+
+  /* Case 4: forcing inheritance on a link */
+  .menu { color: brown; }
+  .menu a.same { color: inherit; }
+
+  /* Transition 1: colour and size change on hover */
+  .btn {
+    background: steelblue; color: white; border: none;
+    padding: 10px 20px; cursor: pointer;
+    transition: background 0.5s, transform 0.5s;
+  }
+  .btn:hover, .btn:focus { background: darkgreen; transform: scale(1.15); }
+
+  /* Transition 2: width grows and corners become round */
+  .bar {
+    width: 120px; padding: 15px; background: gold; color: black;
+    transition: width 1s ease-in-out, border-radius 1s;
+  }
+  .bar:hover, .bar:focus { width: 260px; border-radius: 30px; }
+</style>
+</head>
+<body>
+  <h2>CSS Cascading, Inheritance and Transitions</h2>
+
+  <div class="box">
+    <h4>1. Inheritance</h4>
+    <span>This text is navy because it inherits the colour of body.</span>
+  </div>
+
+  <div class="box">
+    <h4>2. Specificity</h4>
+    <p>Element selector: black</p>
+    <p class="note">Class selector: green</p>
+    <p class="note" id="special">ID selector: red (ID wins over class)</p>
+  </div>
+
+  <div class="box">
+    <h3>3. Source order: this heading is purple, not orange</h3>
+  </div>
+
+  <div class="box menu">
+    <h4>4. The inherit keyword</h4>
+    <a href="#">Normal link (browser colour)</a><br>
+    <a href="#" class="same">Link with inherit (brown like parent)</a>
+  </div>
+
+  <div class="box">
+    <h4>Transition 1</h4>
+    <button class="btn">Hover me</button>
+  </div>
+
+  <div class="box">
+    <h4>Transition 2</h4>
+    <div class="bar" tabindex="0">Hover me</div>
+  </div>
+</body>
+</html>
