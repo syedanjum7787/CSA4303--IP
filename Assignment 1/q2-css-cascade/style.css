@@ -1,0 +1,13 @@
+body { font-family: Georgia, serif; background: #15151c; color: #eee; margin: 0; padding: 24px; text-align: center; }
+h1 { color: #f4d35e; }
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+figure { margin: 0; }
+.photo { width: 230px; height: 150px; border-radius: 8px; }
+.sunset { background: linear-gradient(#ff7e5f, #feb47b, #5b2a6e); }
+.forest { background: linear-gradient(#a8e063, #2f6b2f); }
+.ocean  { background: linear-gradient(#89f7fe, #1e5799); }
+#featured { color: #ff70a6; }              /* specificity 1,0,0 */
+.about { color: #c9c9d6; font-size: 18px; } /* inherited by children */
+a { color: inherit; }
+.btn { background: #06a77d !important; color: #fff; border: 0; padding: 10px 16px; margin-left: 12px; }
+.about .btn { background: #d62828; }        /* loses to !important */

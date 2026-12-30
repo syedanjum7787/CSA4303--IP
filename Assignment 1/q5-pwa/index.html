@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3f51b5">
+  <title>Study Notes PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: auto; padding: 20px; background: #f4f5fb; }
+    h1 { color: #3f51b5; }
+    input { padding: 10px; width: 65%; }
+    button { padding: 10px 14px; background: #3f51b5; color: #fff; border: 0; border-radius: 6px; }
+    li { background: #fff; margin: 8px 0; padding: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Study Notes</h1>
+  <p id="status"></p>
+  <form id="form"><input id="note" placeholder="Write a note" required> <button>Add</button></form>
+  <ul id="list"></ul>
+  <button id="notify">Enable notifications</button>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arjun Lens Studio - Portfolio</title>
+  <link rel="stylesheet" href="style.css">      <!-- 1. External CSS -->
+  <style>                                        /* 2. Embedded CSS */
+    h1 { letter-spacing: 3px; }
+    .caption { color: #ffd166; }                 /* specificity 0,1,0 */
+    figure .caption { color: #7ee0c3; }          /* specificity 0,1,1 wins */
+    p { margin: 8px 0; }
+    .note { color: #ff8fa3; }
+    .note { color: #9ecbff; }                    /* same specificity: later rule wins */
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Arjun Lens Studio</h1>
+    <!-- 3. Inline CSS has higher priority than the selectors above -->
+    <p style="color:#ffb347; font-style:italic;">Capturing moments since 2018</p>
+  </header>
+  <main class="gallery">
+    <figure><div class="photo sunset"></div><figcaption class="caption">Sunset (specificity: figure .caption)</figcaption></figure>
+    <figure><div class="photo forest"></div><figcaption class="caption" id="featured">Forest (ID selector wins)</figcaption></figure>
+    <figure><div class="photo ocean"></div><figcaption class="caption" style="color:#fff">Ocean (inline style wins)</figcaption></figure>
+  </main>
+  <section class="about">
+    <h2>About</h2>
+    <p>This paragraph <span>and this span</span> inherit the font and colour from their parent.</p>
+    <p class="note">Cascade order: this text is blue because the later rule wins.</p>
+    <a href="#">Book a session (color: inherit)</a>
+    <button class="btn">!important demo</button>
+  </section>
+</body>
+</html>

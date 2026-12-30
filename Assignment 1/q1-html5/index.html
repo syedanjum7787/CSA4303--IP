@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenLeaf Library - Case Study</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #1f2d24; background: #f7faf7; }
+    header, footer { background: #1f5c3a; color: #fff; padding: 16px 24px; }
+    nav a { color: #fff; margin-right: 16px; }
+    .layout { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+    main { flex: 3 1 420px; }
+    aside { flex: 1 1 220px; background: #e4efe6; padding: 16px; border-radius: 8px; }
+    input, button { padding: 8px; margin: 4px 0; }
+    canvas { border: 1px solid #9ab; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GreenLeaf Community Library</h1>
+    <nav><a href="#books">Books</a><a href="#events">Events</a><a href="#join">Join</a></nav>
+  </header>
+  <div class="layout">
+    <main>
+      <section id="books">
+        <h2>New Arrivals</h2>
+        <article>
+          <h3>Web Design Basics</h3>
+          <p>Added on <time datetime="2026-10-05">5 October 2026</time>.</p>
+        </article>
+        <figure>
+          <svg width="220" height="90" role="img" aria-label="Three books on a shelf">
+            <rect x="20" y="20" width="30" height="60" fill="#1f5c3a"/>
+            <rect x="55" y="10" width="30" height="70" fill="#c9772b"/>
+            <rect x="90" y="30" width="30" height="50" fill="#3867a6"/>
+            <line x1="5" y1="80" x2="200" y2="80" stroke="#333" stroke-width="3"/>
+          </svg>
+          <figcaption>Drawn with inline SVG</figcaption>
+        </figure>
+      </section>
+      <section id="events">
+        <h2>Visitors This Week</h2>
+        <canvas id="chart" width="360" height="140">Weekly visitor chart</canvas>
+      </section>
+      <section id="join">
+        <h2>Join the Library</h2>
+        <form id="joinForm">
+          <label>Name <input type="text" name="name" required placeholder="Your name"></label><br>
+          <label>Email <input type="email" name="email" required></label><br>
+          <label>Date of birth <input type="date" name="dob"></label><br>
+          <button type="submit">Register</button>
+          <output id="result"></output>
+        </form>
+      </section>
+    </main>
+    <aside>
+      <h2>Opening Hours</h2>
+      <p>Mon to Sat, 9 am to 6 pm</p>
+      <details><summary>Membership rules</summary><p>Borrow up to 3 books for 14 days.</p></details>
+      <p>Visits to this page: <strong id="visits">1</strong></p>
+    </aside>
+  </div>
+  <footer>&copy; 2026 GreenLeaf Community Library (fictional case study)</footer>
+  <script>
+    const ctx = document.getElementById('chart').getContext('2d');
+    [40, 65, 50, 80, 95, 110].forEach((v, i) => {
+      ctx.fillStyle = '#1f5c3a';
+      ctx.fillRect(20 + i * 55, 120 - v, 35, v);
+      ctx.fillStyle = '#000';
+      ctx.fillText(['Mon','Tue','Wed','Thu','Fri','Sat'][i], 28 + i * 55, 134);
+    });
+    try {
+      const n = Number(localStorage.getItem('visits') || 0) + 1;
+      localStorage.setItem('visits', n);
+      document.getElementById('visits').textContent = n;
+    } catch (e) { /* storage unavailable */ }
+    document.getElementById('joinForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('result').textContent = ' Thank you, ' + e.target.elements['name'].value + '!';
+    });
+  </script>
+</body>
+</html>
