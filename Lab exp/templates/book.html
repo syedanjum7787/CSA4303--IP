@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ b.title }}</h1>
+<p><b>Author:</b> {{ b.author }}</p>
+<p><b>ISBN:</b> {{ b.isbn }}</p>
+<p><b>Category:</b> {{ b.category }}</p>
+<p>{{ b.description }}</p>
+<p><b>Copies available:</b> {{ n }} of {{ b.total }}</p>
+<p>To borrow this book, visit the librarian.</p>
+{% endblock %}

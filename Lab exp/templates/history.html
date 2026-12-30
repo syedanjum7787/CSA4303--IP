@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h1>My Borrow History</h1>
+<p class="flash">Total unpaid fine: ₹{{ due }}</p>
+<table>
+  <tr><th>Book</th><th>Issue date</th><th>Due date</th><th>Returned</th><th>Fine</th></tr>
+  {% for l in loans %}
+  <tr><td>{{ l.title }}</td><td>{{ l.issue_date }}</td><td>{{ l.due_date }}</td>
+      <td>{{ l.return_date or 'Not yet' }}</td>
+      <td>₹{{ l.fine }}{% if l.paid %} (paid){% endif %}</td></tr>
+  {% else %}<tr><td colspan="5">You have not borrowed any books.</td></tr>{% endfor %}
+</table>
+{% endblock %}
