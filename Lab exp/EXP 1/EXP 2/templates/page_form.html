@@ -1,8 +1,0 @@
-{% extends "base.html" %}{% block content %}
-<h1>Edit page</h1>
-<form method="post" class="box wide"><input type="hidden" name="csrf" value="{{ csrf }}">
-  <label>Title <input name="title" value="{{ p.title }}" required></label>
-  <label>Content <textarea name="body" rows="12" required>{{ p.body }}</textarea></label>
-  <button>Save</button>
-</form>
-{% endblock %}
