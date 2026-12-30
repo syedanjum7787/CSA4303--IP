@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% block content %}
+<h1>Admin Dashboard</h1>
+<p><a href="{{ url_for('edit_book') }}">+ Add book</a> | <a href="{{ url_for('edit_material') }}">+ Add material</a></p>
+
+<h2>Issue book</h2>
+<form method="post" action="{{ url_for('issue') }}" class="row">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <select name="user_id" required><option value="">Student</option>
+    {% for u in users %}<option value="{{ u.id }}">{{ u.name }} ({{ u.username }})</option>{% endfor %}</select>
+  <select name="book_id" required><option value="">Book</option>
+    {% for b in books %}<option value="{{ b.id }}">{{ b.title }} ({{ available(b.id) }} left)</option>{% endfor %}</select>
+  <button>Issue</button>
+</form>
+
+<h2>Issued and returned books</h2>
+<table>
+  <tr><th>Student</th><th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Fine</th><th>Actions</th></tr>
+  {% for l in loans %}
+  <tr><td>{{ l.name }}</td><td>{{ l.title }}</td><td>{{ l.issue_date }}</td><td>{{ l.due_date }}</td>
+    <td>{{ l.return_date or 'Not yet' }}</td><td>₹{{ l.fine }}{% if l.paid %} (paid){% endif %}</td>
+    <td>
+      {% if not l.return_date %}
+      <form method="post" action="{{ url_for('loan_action', loan_id=l.id, action='return') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button>Return</button></form>
+      {% elif l.fine and not l.paid %}
+      <form method="post" action="{{ url_for('loan_action', loan_id=l.id, action='paid') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button>Mark paid</button></form>
+      {% endif %}
+      <form method="post" action="{{ url_for('loan_action', loan_id=l.id, action='fine') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="number" name="amount" min="1" placeholder="₹" class="small" required><button>Add fine</button></form>
+    </td></tr>
+  {% endfor %}
+</table>
+
+<h2>Inventory</h2>
+<table>
+  <tr><th>Title</th><th>Total</th><th>Available</th><th>Actions</th></tr>
+  {% for b in books %}
+  <tr><td>{{ b.title }}</td><td>{{ b.total }}</td><td>{{ available(b.id) }}</td>
+    <td><a href="{{ url_for('edit_book', book_id=b.id) }}">Update</a>
+      <form method="post" action="{{ url_for('delete_book', book_id=b.id) }}" onsubmit="return confirm('Delete this book?')">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button>Delete</button></form></td></tr>
+  {% endfor %}
+</table>
+
+<h2>Students</h2>
+<table><tr><th>Name</th><th>Username</th></tr>
+  {% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.username }}</td></tr>{% endfor %}
+</table>
+
+<h2>Contact messages</h2>
+<table><tr><th>Name</th><th>Email</th><th>Message</th></tr>
+  {% for m in messages %}<tr><td>{{ m.name }}</td><td>{{ m.email }}</td><td>{{ m.message }}</td></tr>{% endfor %}
+</table>
+{% endblock %}
