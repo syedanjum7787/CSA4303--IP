@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ p.title }}</h1>
+<p class="pre">{{ p.body }}</p>
+{% if g.user and g.user.role == 'admin' %}<a class="btn" href="{{ url_for('edit_page', slug=p.slug) }}">Edit page</a>{% endif %}
+{% endblock %}

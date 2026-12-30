@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>Booking form</h1>
+<p><b>{{ room.hotel }}</b>, {{ room.city }} &middot; {{ room.type }} room &middot; ₹{{ room.price }} per night</p>
+<form method="post" class="box"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Check-in <input type="date" name="check_in" min="{{ today }}" value="{{ v.check_in }}" required></label>
+  <label>Check-out <input type="date" name="check_out" min="{{ today }}" value="{{ v.check_out }}" required></label>
+  <label>Guests <input type="number" name="guests" min="1" max="20" value="{{ v.guests or 1 }}" required></label>
+  <label>Rooms <input type="number" name="rooms_count" min="1" max="10" value="{{ v.rooms_count or 1 }}" required></label>
+  <button>Check availability and continue</button>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>Payment</h1>
+<p class="flash">Demo payment gateway: no money is taken and no card details are asked.</p>
+<p>{{ room.hotel }}, {{ room.type }} x {{ stay[3] }}<br>{{ stay[0] }} to {{ stay[1] }}, {{ stay[2] }} guest(s)</p>
+<h2>Total: ₹{{ total }}</h2>
+<form method="post" class="box"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="step" value="pay">
+  <input type="hidden" name="check_in" value="{{ stay[0] }}">
+  <input type="hidden" name="check_out" value="{{ stay[1] }}">
+  <input type="hidden" name="guests" value="{{ stay[2] }}">
+  <input type="hidden" name="rooms_count" value="{{ stay[3] }}">
+  <label>Payment method <select name="method"><option>UPI</option><option>Card</option><option>Net banking</option></select></label>
+  <button>Pay ₹{{ total }} (demo)</button>
+</form>
+{% endblock %}

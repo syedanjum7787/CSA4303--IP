@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+<h1>Admin panel</h1>
+<h2>Bookings</h2>
+<div class="scroll"><table>
+  <tr><th>No.</th><th>Guest</th><th>Hotel</th><th>Room</th><th>Dates</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+  {% for b in bookings %}
+  <tr><td>{{ b.id }}</td><td>{{ b.guest }}</td><td>{{ b.hotel }}</td><td>{{ b.type }} x {{ b.rooms_count }}</td>
+    <td>{{ b.check_in }} to {{ b.check_out }}</td><td>₹{{ b.total }}</td><td>{{ b.status }}</td>
+    <td>{% if b.status == 'Confirmed' %}<a href="{{ url_for('change_booking', booking_id=b.id) }}">Change</a>
+      <form method="post" action="{{ url_for('cancel_booking', booking_id=b.id) }}" onsubmit="return confirm('Cancel this booking?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Cancel</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="8">No bookings yet.</td></tr>{% endfor %}
+</table></div>
+<h2>Hotels, room quantity and price</h2>
+<p><a class="btn" href="{{ url_for('edit_hotel') }}">+ Add hotel</a></p>
+<ul>{% for h in hotels %}<li><a href="{{ url_for('edit_hotel', hotel_id=h.id) }}">{{ h.name }}, {{ h.city }}</a>{{ '' if h.active else ' (hidden)' }}</li>{% endfor %}</ul>
+<h2>User accounts</h2>
+<div class="scroll"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Account</th></tr>
+  {% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.phone }}</td>
+  <td><form method="post" action="{{ url_for('toggle_user', user_id=u.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button>{{ 'Disable' if u.active else 'Enable' }}</button></form></td></tr>{% endfor %}
+</table></div>
+<h2>Edit static pages</h2>
+<ul>{% for p in pages %}<li><a href="{{ url_for('edit_page', slug=p.slug) }}">{{ p.title }}</a></li>{% endfor %}</ul>
+{% endblock %}

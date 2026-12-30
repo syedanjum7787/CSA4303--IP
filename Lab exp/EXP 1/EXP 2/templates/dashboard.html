@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<h1>My booking history</h1>
+<div class="scroll"><table>
+  <tr><th>No.</th><th>Hotel</th><th>Room</th><th>Dates</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+  {% for b in bookings %}
+  <tr><td>{{ b.id }}</td><td><a href="{{ url_for('hotel', hotel_id=b.hotel_id) }}">{{ b.hotel }}</a></td>
+    <td>{{ b.type }} x {{ b.rooms_count }}</td><td>{{ b.check_in }} to {{ b.check_out }}</td>
+    <td>₹{{ b.total }}{% if b.status == 'Confirmed' and b.total > b.paid %}<br><small>Pay ₹{{ b.total - b.paid }} at hotel</small>
+      {% elif b.status == 'Confirmed' and b.paid > b.total %}<br><small>Refund due ₹{{ b.paid - b.total }}</small>{% endif %}</td>
+    <td>{{ b.status }}</td>
+    <td>{% if can_modify(b) %}
+      <a href="{{ url_for('change_booking', booking_id=b.id) }}">Change</a>
+      <form method="post" action="{{ url_for('cancel_booking', booking_id=b.id) }}" onsubmit="return confirm('Cancel this booking?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Cancel</button></form>
+    {% else %}-{% endif %}</td></tr>
+  {% else %}<tr><td colspan="7">No bookings yet.</td></tr>{% endfor %}
+</table></div>
+<p><small>Bookings can be changed or cancelled up to 3 days before arrival.</small></p>
+<h2>Confirmation emails</h2>
+{% for e in emails %}<div class="card"><b>{{ e.subject }}</b> ({{ 'sent' if e.sent else 'saved here; email sending not set up' }})<p class="pre">{{ e.body }}</p></div>
+{% else %}<p>None yet.</p>{% endfor %}
+{% endblock %}
